@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Snapchat Login</title>
+    <link rel="stylesheet" href="home.css">
+<style>
+/* OAuth buttons (Google / Apple) */
+.oauth-btn {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+
+    border-radius: 22px;
+    border: 1.5px solid black;
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.oauth-text {
+    flex: 1;
+    text-align: center;
+    color: black;
+}
+
+.oauth-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+.login-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+}
+
+.login-links a {
+    font-size: 14px;
+    color: black;
+    text-decoration: none;
+    font-weight: 400; /* normal text */
+}
+
+.login-links a.signup {
+    font-weight: 400; /* removes bold from Sign up */
+}
+
+}
+</style>
+
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+        <img src="snapchat-ghost.png" alt="Snapchat Ghost" class="login-logo">
+
+        <h2>Log in to Snapchat</h2>
+
+        <input type="text" id="email" placeholder="Username or Email">
+        <input type="password" id="password" placeholder="Password">
+
+        <button id="login-btn" class="primary-btn">Log In</button>
+
+        <p id="login-error"></p>
+
+        <div class="divider">
+            <span>OR</span>
+        </div>
+
+    <button type="button" class="oauth-btn google">
+    <span class="oauth-text">Continue with Google</span>
+    <img src="google.png" alt="Google" class="oauth-icon">
+</button>
+
+
+<button class="oauth-btn apple">
+    <span>Continue with Apple</span>
+    <img src="apple.png" class="oauth-icon">
+</button>
+
+
+        <div class="login-links">
+            <a href="#">Use another account</a>
+            <a href="#" class="signup">Sign up</a>
+        </div>
+    </div>
+
+    <script>
+        const emailField = document.getElementById('email');
+        const passwordField = document.getElementById('password');
+        const loginBtn = document.getElementById('login-btn');
+        const errorMsg = document.getElementById('login-error');
+
+        loginBtn.onclick = () => {
+            const email = emailField.value.trim();
+            const password = passwordField.value;
+
+            if (!email.includes('@') && email.length < 4) {
+                errorMsg.textContent = "We cannot find an account for this username";
+                return;
+            }
+
+            if (email.includes('@') && email.split('@')[0].length < 4) {
+                errorMsg.textContent = "We cannot find an account for this email";
+                return;
+            }
+
+            if (password.length < 1) {
+                errorMsg.textContent = "Password cannot be empty";
+                return;
+            }
+
+            fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            }).then(() => {
+                window.location.href = '/home';
+            });
+        }
+    </script>
+
+</body>
+</html>

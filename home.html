@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Snapchat Tools</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div id="money-rain"></div>
+
+    <div class="app-container">
+        <header>
+            <img src="snapchat-ghost.png" class="header-logo">
+            <h2>Snapchat Tools</h2>
+            <div class="cracked-tag">Cracked By Jay</div>
+        </header>
+
+        <div class="card">
+            <button id="add-followers-btn">Add Followers</button>
+        </div>
+        <div class="card">
+            <button id="boost-score-btn">Boost Snapscore</button>
+        </div>
+        <div class="card">
+            <button id="unlock-avatar-btn">Unlock Free Avatar Clothing</button>
+        </div>
+    </div>
+
+    <!-- Add Followers Modal -->
+    <div id="followers-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <div class="cartoon-avatar"><img src="my-ai-avatar.png" class="avatar"></div>
+                <div class="modal-text">
+                    <p>How Many Followers Do You Wanna Add?</p>
+                    <input type="range" id="followers-slider" min="0" max="20000000" step="10000" value="0">
+                    <p id="slider-value">0</p>
+                    <div class="modal-buttons">
+                        <button id="confirm-followers">Add</button>
+                        <button id="cancel-followers">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Boost Snapscore Modal -->
+    <div id="boost-modal" class="modal">
+        <div class="modal-content">
+            <span class="close boost-close">&times;</span>
+            <div class="modal-body">
+                <div class="cartoon-avatar"><img src="my-ai-avatar.png" class="avatar"></div>
+                <div class="modal-text">
+                    <p>How Much Snapscore Do You Wanna Boost?</p>
+                    <input type="range" id="boost-slider" min="0" max="20000000" step="10000" value="0">
+                    <p id="boost-slider-value">0</p>
+                    <div class="modal-buttons">
+                        <button id="confirm-boost">Boost</button>
+                        <button id="cancel-boost">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="success-content">
+            <div class="success-tick">✅</div>
+            <p id="success-message">Success!</p>
+            <button id="success-close">OK</button>
+        </div>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>
